@@ -7,9 +7,14 @@
  */
 
 import { Router } from 'express';
+import * as weatherController from '@/api/v1/external/weather/controller';
 
 const router = Router();
 
-// Public routes will be added here as features are implemented
+/**
+ * @route GET /api/v1/external/weather
+ * @description Get current weather data for a location
+ */
+router.get('/weather', weatherController.getHandler);
 
 export default router;
